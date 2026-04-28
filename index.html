@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Orçamento de Mudança</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 400px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    p {
+      text-align: center;
+      color: #666;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #218838;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Calcule sua mudança</h2>
+  <p>Rápido, simples e sem compromisso</p>
+
+  <input type="text" id="nome" placeholder="Seu nome">
+  <input type="text" id="whats" placeholder="WhatsApp">
+  <input type="text" id="origem" placeholder="Endereço de origem">
+  <input type="text" id="destino" placeholder="Endereço de destino">
+
+  <select id="itens">
+    <option>Quantidade de itens</option>
+    <option>Pouco</option>
+    <option>Médio</option>
+    <option>Muito</option>
+  </select>
+
+  <select id="apto">
+    <option>Apartamento?</option>
+    <option>Sim</option>
+    <option>Não</option>
+  </select>
+
+  <select id="ajudante">
+    <option>Precisa de ajudante?</option>
+    <option>Sim</option>
+    <option>Não</option>
+  </select>
+
+  <button onclick="enviar()">Solicitar orçamento</button>
+</div>
+
+<script>
+function enviar() {
+  let nome = document.getElementById("nome").value;
+  let whats = document.getElementById("whats").value;
+  let origem = document.getElementById("origem").value;
+  let destino = document.getElementById("destino").value;
+
+  let mensagem = `Olá, me chamo ${nome}%0AQuero um orçamento de mudança:%0AOrigem: ${origem}%0ADestino: ${destino}`;
+
+  window.open(`https://wa.me/21980486507?text=${mensagem}`);
+}
+</script>
+
+</body>
+</html>
