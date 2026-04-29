@@ -1,105 +1,736 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Orçamento de Mudança</title>
 
   <style>
-    body {
-      font-family: Arial;
-      background: #f4f6f8;
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    .container {
-      max-width: 400px;
-      margin: 50px auto;
-      background: #fff;
-      padding: 25px;
-      border-radius: 12px;
-      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f7fb;
+      color: #1f2937;
     }
 
-    h2 {
-      text-align: center;
-    }
-
-    p {
-      text-align: center;
-      color: #666;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 10px;
-      margin: 8px 0;
-      border-radius: 6px;
-      border: 1px solid #ccc;
-    }
-
-    button {
-      width: 100%;
-      padding: 12px;
-      background: #28a745;
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e40af);
       color: white;
+      padding: 24px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    nav button {
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    nav button:hover {
+      background: white;
+      color: #1e40af;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e40af, #2563eb);
+      color: white;
+      padding: 60px 7%;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      opacity: 0.95;
+      margin-bottom: 24px;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 24px;
+      padding: 28px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-card strong {
+      display: block;
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .section {
+      padding: 45px 7%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-title h2 {
+      font-size: 32px;
+      margin-bottom: 10px;
+      color: #111827;
+    }
+
+    .section-title p {
+      color: #6b7280;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .item-card {
+      background: white;
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e5e7eb;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .item-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 35px rgba(15, 23, 42, 0.12);
+    }
+
+    .item-card .icon {
+      font-size: 44px;
+      margin-bottom: 10px;
+    }
+
+    .item-card h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .item-card p {
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    .form-area {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .card {
+      background: white;
+      padding: 28px;
+      border-radius: 22px;
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.1);
+      border: 1px solid #e5e7eb;
+    }
+
+    .card h2 {
+      margin-bottom: 8px;
+      color: #111827;
+    }
+
+    .card p {
+      color: #6b7280;
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 13px 0 6px;
+      font-size: 14px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+      background: white;
+    }
+
+    textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.14);
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .check-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #e5e7eb;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #f9fafb;
+    }
+
+    .check-option input {
+      width: auto;
+    }
+
+    .btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px;
       border: none;
-      border-radius: 6px;
+      border-radius: 12px;
       font-size: 16px;
+      font-weight: bold;
       cursor: pointer;
     }
 
-    button:hover {
-      background: #218838;
+    .btn-primary {
+      background: #16a34a;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #15803d;
+    }
+
+    .btn-blue {
+      background: #2563eb;
+      color: white;
+    }
+
+    .btn-blue:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-dark {
+      background: #111827;
+      color: white;
+    }
+
+    .btn-dark:hover {
+      background: #030712;
+    }
+
+    .resultado {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #ecfdf5;
+      border: 1px solid #bbf7d0;
+      display: none;
+    }
+
+    .resultado strong {
+      color: #166534;
+      font-size: 20px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .tabs button {
+      padding: 10px 14px;
+      border: 1px solid #d1d5db;
+      background: white;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .tabs button.active {
+      background: #2563eb;
+      color: white;
+      border-color: #2563eb;
+    }
+
+    .freteiro-box {
+      margin-top: 16px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 14px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 13px;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    footer {
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 24px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .form-area {
+        grid-template-columns: 1fr;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .grid, .checkbox-grid {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        align-items: flex-start;
+      }
     }
   </style>
 </head>
-
 <body>
 
-<div class="container">
-  <h2>Calcule sua mudança</h2>
-  <p>Rápido, simples e sem compromisso</p>
+  <header>
+    <div class="logo">🚚 Mudança Fácil</div>
+    <nav>
+      <button onclick="mostrarArea('cliente')">Solicitar orçamento</button>
+      <button onclick="mostrarArea('freteiro')">Trabalhe conosco</button>
+      <button onclick="mostrarArea('login')">Login do freteiro</button>
+    </nav>
+  </header>
 
-  <input type="text" id="nome" placeholder="Seu nome">
-  <input type="text" id="whats" placeholder="WhatsApp">
-  <input type="text" id="origem" placeholder="Endereço de origem">
-  <input type="text" id="destino" placeholder="Endereço de destino">
+  <section class="hero">
+    <div>
+      <h1>Orçamento rápido para sua mudança residencial</h1>
+      <p>Informe origem, destino e os principais itens. Envie tudo direto pelo WhatsApp em poucos segundos.</p>
+      <button class="btn btn-primary" onclick="mostrarArea('cliente')">Fazer orçamento agora</button>
+    </div>
 
-  <select id="itens">
-    <option>Quantidade de itens</option>
-    <option>Pouco</option>
-    <option>Médio</option>
-    <option>Muito</option>
-  </select>
+    <div class="hero-card">
+      <strong>Para freteiros parceiros</strong>
+      <p>Cadastre seus dados, documentos, veículo, região de atuação e valores de serviço.</p>
+      <button class="btn btn-dark" onclick="mostrarArea('freteiro')">Trabalhe conosco</button>
+    </div>
+  </section>
 
-  <select id="apto">
-    <option>Apartamento?</option>
-    <option>Sim</option>
-    <option>Não</option>
-  </select>
+  <section class="section">
+    <div class="section-title">
+      <h2>Itens comuns de mudança</h2>
+      <p>Selecione no formulário os móveis e eletrodomésticos que serão transportados.</p>
+    </div>
 
-  <select id="ajudante">
-    <option>Precisa de ajudante?</option>
-    <option>Sim</option>
-    <option>Não</option>
-  </select>
+    <div class="grid">
+      <div class="item-card"><div class="icon">🛋️</div><h3>Sofá</h3><p>2 ou 3 lugares</p></div>
+      <div class="item-card"><div class="icon">🧊</div><h3>Geladeira</h3><p>Pequena, média ou grande</p></div>
+      <div class="item-card"><div class="icon">🛏️</div><h3>Cama</h3><p>Solteiro, casal ou queen</p></div>
+      <div class="item-card"><div class="icon">🧺</div><h3>Máquina de lavar</h3><p>Transporte com cuidado</p></div>
+      <div class="item-card"><div class="icon">📺</div><h3>TV</h3><p>Com proteção especial</p></div>
+      <div class="item-card"><div class="icon">🪑</div><h3>Mesa e cadeiras</h3><p>Sala ou cozinha</p></div>
+      <div class="item-card"><div class="icon">👗</div><h3>Guarda-roupa</h3><p>Montado ou desmontado</p></div>
+      <div class="item-card"><div class="icon">📦</div><h3>Caixas</h3><p>Objetos pessoais</p></div>
+    </div>
+  </section>
 
-  <button onclick="enviar()">Solicitar orçamento</button>
-</div>
+  <section class="section">
+    <div class="form-area">
 
-<script>
-function enviar() {
-  let nome = document.getElementById("nome").value;
-  let whats = document.getElementById("whats").value;
-  let origem = document.getElementById("origem").value;
-  let destino = document.getElementById("destino").value;
+      <div class="card" id="areaCliente">
+        <h2>Calcule sua mudança</h2>
+        <p>Preencha os dados e envie pelo WhatsApp.</p>
 
-  let mensagem = `Olá, me chamo ${nome}%0AQuero um orçamento de mudança:%0AOrigem: ${origem}%0ADestino: ${destino}`;
+        <label>Seu nome</label>
+        <input type="text" id="clienteNome" placeholder="Ex: João Silva" />
 
-  window.open(`https://wa.me/21980486507?text=${mensagem}`);
-}
-</script>
+        <label>WhatsApp</label>
+        <input type="text" id="clienteWhats" placeholder="Ex: 21999999999" />
+
+        <label>Endereço de origem</label>
+        <input type="text" id="origem" placeholder="Rua, bairro, cidade" />
+
+        <label>Endereço de destino</label>
+        <input type="text" id="destino" placeholder="Rua, bairro, cidade" />
+
+        <label>Distância aproximada em KM</label>
+        <input type="number" id="km" placeholder="Ex: 15" />
+
+        <label>Tipo de imóvel</label>
+        <select id="tipoImovel">
+          <option value="Casa">Casa</option>
+          <option value="Apartamento sem elevador">Apartamento sem elevador</option>
+          <option value="Apartamento com elevador">Apartamento com elevador</option>
+        </select>
+
+        <label>Precisa de ajudante?</label>
+        <select id="ajudante">
+          <option value="Não">Não</option>
+          <option value="Sim, 1 ajudante">Sim, 1 ajudante</option>
+          <option value="Sim, 2 ajudantes">Sim, 2 ajudantes</option>
+        </select>
+
+        <label>Selecione os itens</label>
+        <div class="checkbox-grid">
+          <label class="check-option"><input type="checkbox" value="Sofá" data-preco="70" /> 🛋️ Sofá</label>
+          <label class="check-option"><input type="checkbox" value="Geladeira" data-preco="90" /> 🧊 Geladeira</label>
+          <label class="check-option"><input type="checkbox" value="Cama" data-preco="80" /> 🛏️ Cama</label>
+          <label class="check-option"><input type="checkbox" value="Máquina de lavar" data-preco="90" /> 🧺 Máquina</label>
+          <label class="check-option"><input type="checkbox" value="TV" data-preco="40" /> 📺 TV</label>
+          <label class="check-option"><input type="checkbox" value="Mesa e cadeiras" data-preco="70" /> 🪑 Mesa</label>
+          <label class="check-option"><input type="checkbox" value="Guarda-roupa" data-preco="120" /> 👗 Guarda-roupa</label>
+          <label class="check-option"><input type="checkbox" value="Caixas" data-preco="50" /> 📦 Caixas</label>
+        </div>
+
+        <label>Observações</label>
+        <textarea id="obs" placeholder="Ex: precisa desmontar móveis, escada, horário desejado..."></textarea>
+
+        <button class="btn btn-blue" onclick="calcularOrcamento()">Calcular estimativa</button>
+        <button class="btn btn-primary" onclick="enviarWhatsApp()">Enviar pelo WhatsApp</button>
+
+        <div class="resultado" id="resultado"></div>
+      </div>
+
+      <div class="card hidden" id="areaFreteiro">
+        <h2>Trabalhe conosco</h2>
+        <p>Cadastro inicial do freteiro. Após aprovação, libere sua tabela de preços.</p>
+
+        <label>Nome completo</label>
+        <input type="text" id="freteiroNome" placeholder="Nome completo" />
+
+        <label>CPF</label>
+        <input type="text" id="freteiroCpf" placeholder="000.000.000-00" />
+
+        <label>WhatsApp</label>
+        <input type="text" id="freteiroWhats" placeholder="21999999999" />
+
+        <label>Tipo de documento</label>
+        <select id="tipoDoc">
+          <option value="CNH">CNH</option>
+          <option value="Identidade civil">Identidade civil</option>
+        </select>
+
+        <label>Enviar documento</label>
+        <input type="file" id="docArquivo" accept="image/*,.pdf" />
+
+        <label>Comprovante de residência</label>
+        <input type="file" id="comprovanteArquivo" accept="image/*,.pdf" />
+
+        <label>Fotos do veículo</label>
+        <input type="file" id="veiculoFotos" accept="image/*" multiple />
+
+        <label>Tipo de veículo</label>
+        <select id="tipoVeiculo">
+          <option value="Fiorino">Fiorino</option>
+          <option value="Van">Van</option>
+          <option value="VUC">VUC</option>
+          <option value="Caminhão pequeno">Caminhão pequeno</option>
+          <option value="Caminhão baú">Caminhão baú</option>
+        </select>
+
+        <label>Placa do veículo</label>
+        <input type="text" id="placa" placeholder="ABC1D23" />
+
+        <label>Local de atuação</label>
+        <input type="text" id="atuacao" placeholder="Ex: Rio de Janeiro, Niterói, Baixada" />
+
+        <button class="btn btn-primary" onclick="cadastrarFreteiro()">Enviar cadastro para análise</button>
+
+        <div class="freteiro-box" id="cadastroResumo"></div>
+      </div>
+
+      <div class="card hidden" id="areaLogin">
+        <h2>Login do freteiro</h2>
+        <p>Acesse para cadastrar valores após aprovação.</p>
+
+        <div class="tabs">
+          <button class="active" onclick="abrirAbaFreteiro('loginBox', this)">Login</button>
+          <button onclick="abrirAbaFreteiro('precosBox', this)">Tabela de preços</button>
+        </div>
+
+        <div id="loginBox">
+          <label>CPF</label>
+          <input type="text" id="loginCpf" placeholder="Digite seu CPF" />
+
+          <label>Senha</label>
+          <input type="password" id="loginSenha" placeholder="Digite sua senha" />
+
+          <button class="btn btn-dark" onclick="loginFreteiro()">Entrar</button>
+          <div class="freteiro-box" id="loginStatus">Demonstração: após cadastro, use qualquer senha para simular o login.</div>
+        </div>
+
+        <div id="precosBox" class="hidden">
+          <label>Valor por KM</label>
+          <input type="number" id="precoKm" placeholder="Ex: 7" />
+
+          <label>Valor por sofá</label>
+          <input type="number" id="precoSofa" placeholder="Ex: 70" />
+
+          <label>Valor por geladeira</label>
+          <input type="number" id="precoGeladeira" placeholder="Ex: 90" />
+
+          <label>Valor por ajudante</label>
+          <input type="number" id="precoAjudante" placeholder="Ex: 120" />
+
+          <label>Local de atuação</label>
+          <input type="text" id="precoAtuacao" placeholder="Ex: RJ, Niterói, São Gonçalo" />
+
+          <button class="btn btn-blue" onclick="salvarPrecos()">Salvar tabela de preços</button>
+          <div class="freteiro-box" id="precosStatus"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Mudança Fácil - Orçamentos de mudanças residenciais
+  </footer>
+
+  <script>
+    const numeroWhatsAppEmpresa = "5521980486507";
+    let ultimoValorCalculado = 0;
+
+    function mostrarArea(area) {
+      document.getElementById("areaCliente").classList.add("hidden");
+      document.getElementById("areaFreteiro").classList.add("hidden");
+      document.getElementById("areaLogin").classList.add("hidden");
+
+      if (area === "cliente") document.getElementById("areaCliente").classList.remove("hidden");
+      if (area === "freteiro") document.getElementById("areaFreteiro").classList.remove("hidden");
+      if (area === "login") document.getElementById("areaLogin").classList.remove("hidden");
+
+      window.scrollTo({ top: document.querySelector(".section").offsetTop, behavior: "smooth" });
+    }
+
+    function pegarItensSelecionados() {
+      const checks = document.querySelectorAll('.checkbox-grid input[type="checkbox"]:checked');
+      let itens = [];
+      let totalItens = 0;
+
+      checks.forEach(check => {
+        itens.push(check.value);
+        totalItens += Number(check.dataset.preco);
+      });
+
+      return { itens, totalItens };
+    }
+
+    function calcularOrcamento() {
+      const km = Number(document.getElementById("km").value || 0);
+      const tipoImovel = document.getElementById("tipoImovel").value;
+      const ajudante = document.getElementById("ajudante").value;
+      const { itens, totalItens } = pegarItensSelecionados();
+
+      const precoPorKmPadrao = 7;
+      let total = km * precoPorKmPadrao + totalItens;
+
+      if (tipoImovel === "Apartamento sem elevador") total += 120;
+      if (tipoImovel === "Apartamento com elevador") total += 60;
+      if (ajudante === "Sim, 1 ajudante") total += 120;
+      if (ajudante === "Sim, 2 ajudantes") total += 220;
+
+      ultimoValorCalculado = total;
+
+      const resultado = document.getElementById("resultado");
+      resultado.style.display = "block";
+      resultado.innerHTML = `
+        <p>Itens selecionados: ${itens.length ? itens.join(", ") : "Nenhum item selecionado"}</p>
+        <p>Distância: ${km} km</p>
+        <strong>Estimativa: R$ ${total.toFixed(2).replace(".", ",")}</strong>
+        <p style="margin-top:8px; font-size:13px; color:#166534;">Valor estimado. O preço final pode mudar após análise do freteiro.</p>
+      `;
+
+      return total;
+    }
+
+    function enviarWhatsApp() {
+      const nome = document.getElementById("clienteNome").value.trim();
+      const whats = document.getElementById("clienteWhats").value.trim();
+      const origem = document.getElementById("origem").value.trim();
+      const destino = document.getElementById("destino").value.trim();
+      const km = document.getElementById("km").value;
+      const tipoImovel = document.getElementById("tipoImovel").value;
+      const ajudante = document.getElementById("ajudante").value;
+      const obs = document.getElementById("obs").value.trim();
+      const { itens } = pegarItensSelecionados();
+
+      if (!nome || !whats || !origem || !destino) {
+        alert("Preencha nome, WhatsApp, origem e destino.");
+        return;
+      }
+
+      if (!ultimoValorCalculado) calcularOrcamento();
+
+      const mensagem = `Olá, quero solicitar um orçamento de mudança.%0A%0A` +
+        `Nome: ${nome}%0A` +
+        `WhatsApp: ${whats}%0A` +
+        `Origem: ${origem}%0A` +
+        `Destino: ${destino}%0A` +
+        `Distância aproximada: ${km || "Não informado"} km%0A` +
+        `Tipo de imóvel: ${tipoImovel}%0A` +
+        `Ajudante: ${ajudante}%0A` +
+        `Itens: ${itens.length ? itens.join(", ") : "Não informado"}%0A` +
+        `Valor estimado: R$ ${ultimoValorCalculado.toFixed(2).replace(".", ",")}%0A` +
+        `Observações: ${obs || "Nenhuma"}`;
+
+      window.open(`https://wa.me/${numeroWhatsAppEmpresa}?text=${mensagem}`, "_blank");
+    }
+
+    function cadastrarFreteiro() {
+      const nome = document.getElementById("freteiroNome").value.trim();
+      const cpf = document.getElementById("freteiroCpf").value.trim();
+      const whats = document.getElementById("freteiroWhats").value.trim();
+      const tipoDoc = document.getElementById("tipoDoc").value;
+      const tipoVeiculo = document.getElementById("tipoVeiculo").value;
+      const placa = document.getElementById("placa").value.trim();
+      const atuacao = document.getElementById("atuacao").value.trim();
+
+      if (!nome || !cpf || !whats || !placa || !atuacao) {
+        alert("Preencha nome, CPF, WhatsApp, placa e local de atuação.");
+        return;
+      }
+
+      const freteiro = {
+        nome,
+        cpf,
+        whats,
+        tipoDoc,
+        tipoVeiculo,
+        placa,
+        atuacao,
+        status: "Aguardando aprovação"
+      };
+
+      localStorage.setItem("freteiroCadastro", JSON.stringify(freteiro));
+
+      document.getElementById("cadastroResumo").innerHTML = `
+        <strong>Cadastro enviado com sucesso!</strong><br>
+        Nome: ${nome}<br>
+        Veículo: ${tipoVeiculo} - ${placa}<br>
+        Atuação: ${atuacao}<br>
+        <span class="status">Aguardando aprovação</span>
+        <p style="margin-top:10px; font-size:13px; color:#6b7280;">Nesta versão demonstrativa os arquivos não são enviados para servidor. Para produção, será necessário backend e banco de dados.</p>
+      `;
+
+      alert("Cadastro enviado para análise!");
+    }
+
+    function abrirAbaFreteiro(id, botao) {
+      document.getElementById("loginBox").classList.add("hidden");
+      document.getElementById("precosBox").classList.add("hidden");
+      document.getElementById(id).classList.remove("hidden");
+
+      document.querySelectorAll(".tabs button").forEach(btn => btn.classList.remove("active"));
+      botao.classList.add("active");
+    }
+
+    function loginFreteiro() {
+      const cpf = document.getElementById("loginCpf").value.trim();
+      const cadastro = JSON.parse(localStorage.getItem("freteiroCadastro"));
+
+      if (!cadastro || cadastro.cpf !== cpf) {
+        document.getElementById("loginStatus").innerHTML = "Cadastro não encontrado. Primeiro preencha o formulário Trabalhe conosco.";
+        return;
+      }
+
+      cadastro.status = "Aprovado para teste";
+      localStorage.setItem("freteiroCadastro", JSON.stringify(cadastro));
+
+      document.getElementById("loginStatus").innerHTML = `Bem-vindo, <strong>${cadastro.nome}</strong>! Status: <span class="status">Aprovado para teste</span><br>Agora clique em Tabela de preços.`;
+    }
+
+    function salvarPrecos() {
+      const cadastro = JSON.parse(localStorage.getItem("freteiroCadastro"));
+
+      if (!cadastro) {
+        alert("Faça o cadastro do freteiro primeiro.");
+        return;
+      }
+
+      const tabela = {
+        precoKm: document.getElementById("precoKm").value,
+        precoSofa: document.getElementById("precoSofa").value,
+        precoGeladeira: document.getElementById("precoGeladeira").value,
+        precoAjudante: document.getElementById("precoAjudante").value,
+        atuacao: document.getElementById("precoAtuacao").value
+      };
+
+      localStorage.setItem("freteiroTabelaPrecos", JSON.stringify(tabela));
+
+      document.getElementById("precosStatus").innerHTML = `
+        <strong>Tabela salva com sucesso!</strong><br>
+        Valor por KM: R$ ${tabela.precoKm || "0"}<br>
+        Sofá: R$ ${tabela.precoSofa || "0"}<br>
+        Geladeira: R$ ${tabela.precoGeladeira || "0"}<br>
+        Ajudante: R$ ${tabela.precoAjudante || "0"}<br>
+        Atuação: ${tabela.atuacao || "Não informado"}
+      `;
+    }
+  </script>
+
+</body>
+</html>
 
 </body>
 </html>
